@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FG Services — Elite Social Media Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D5A3;
+      --gold-dark: #9A7A30;
+      --black: #080808;
+      --off-black: #0E0E0E;
+      --charcoal: #1A1A1A;
+      --muted: #888;
+      --white: #F8F5EF;
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.25s ease;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .logo span { font-style: italic; color: var(--white); }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.3s, color 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    .nav-cta {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      padding: 12px 28px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 60px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(248,245,239,0.5);
+      margin-bottom: 48px;
+      animation: fadeUp 1s ease 0.55s both;
+    }
+
+    .hero-desc {
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(248,245,239,0.55);
+      line-height: 2;
+      max-width: 520px;
+      margin: 0 auto 56px;
+      animation: fadeUp 1s ease 0.7s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      animation: fadeUp 1s ease 0.85s both;
+    }
+
+    .btn-primary {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      padding: 18px 44px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+    .btn-primary:hover::after { transform: translateX(0); }
+
+    .btn-outline {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--white);
+      border: 1px solid rgba(248,245,239,0.25);
+      padding: 18px 44px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 18px 0;
+      background: rgba(201,168,76,0.03);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 60px;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+    .marquee-item::after {
+      content: '◆';
+      font-size: 0.4rem;
+      opacity: 0.5;
+    }
+
+    /* STATS */
+    .stats {
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: rgba(201,168,76,0.1);
+    }
+    .stat-item {
+      background: var(--off-black);
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+    .stat-item:hover { background: var(--charcoal); }
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    .stat-item:hover::before { transform: scaleX(1); }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(248,245,239,0.45);
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 140px 60px;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 80px;
+      max-width: 500px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(201,168,76,0.08);
+    }
+
+    .service-card {
+      background: var(--off-black);
+      padding: 56px 44px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+    .service-card:hover { background: var(--charcoal); }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 2px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.5s ease;
+    }
+    .service-card:hover::before { height: 100%; }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    .service-num {
+      font-family: var(--serif);
+      font-size: 0.7rem;
+      color: rgba(201,168,76,0.4);
+      letter-spacing: 0.2em;
+      margin-bottom: 20px;
+    }
+
+    .service-name {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+
+    .service-desc {
+      font-size: 0.75rem;
+      line-height: 1.9;
+      color: rgba(248,245,239,0.5);
+      font-weight: 300;
+    }
+
+    /* PROCESS */
+    .process {
+      padding: 140px 60px;
+      background: var(--off-black);
+      position: relative;
+    }
+    .process::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 60px;
+      margin-top: 80px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 60px; right: 60px;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-dark));
+      opacity: 0.3;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--gold);
+      background: var(--off-black);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .step-desc {
+      font-size: 0.72rem;
+      line-height: 1.9;
+      color: rgba(248,245,239,0.45);
+    }
+
+    /* TESTIMONIAL */
+    .testimonial {
+      padding: 140px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial::before {
+      content: '❝';
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20rem;
+      color: rgba(201,168,76,0.03);
+      font-family: var(--serif);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .testimonial-text {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      max-width: 800px;
+      margin: 0 auto 48px;
+      color: var(--white);
+      position: relative;
+    }
+
+    .testimonial-author {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .testimonial-role {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      color: rgba(248,245,239,0.35);
+      margin-top: 6px;
+    }
+
+    /* PRICING */
+    .pricing {
+      padding: 140px 60px;
+      background: var(--off-black);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 80px;
+      background: rgba(201,168,76,0.08);
+    }
+
+    .pricing-card {
+      background: var(--off-black);
+      padding: 60px 44px;
+      position: relative;
+      transition: background 0.4s;
+    }
+    .pricing-card:hover { background: #111; }
+    .pricing-card.featured {
+      background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,0.3);
+      margin: -2px;
+      z-index: 1;
+    }
+
+    .plan-badge {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .plan-name {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold);
+      margin: 24px 0 8px;
+    }
+    .plan-price sup { font-size: 1.2rem; vertical-align: super; }
+    .plan-period {
+      font-size: 0.65rem;
+      color: rgba(248,245,239,0.4);
+      letter-spacing: 0.1em;
+      margin-bottom: 40px;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 44px;
+    }
+    .plan-features li {
+      font-size: 0.75rem;
+      line-height: 1;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(248,245,239,0.06);
+      color: rgba(248,245,239,0.65);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .plan-features li::before {
+      content: '—';
+      color: var(--gold);
+      opacity: 0.7;
+      font-size: 0.6rem;
+    }
+
+    .plan-cta {
+      display: block;
+      text-align: center;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      padding: 16px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .plan-cta:hover { background: var(--gold-light); }
+    .plan-cta.outline {
+      color: var(--gold);
+      background: transparent;
+      border: 1px solid rgba(201,168,76,0.4);
+    }
+    .plan-cta.outline:hover {
+      background: rgba(201,168,76,0.08);
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      padding: 160px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    }
+
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+
+    .cta-sub {
+      font-size: 0.78rem;
+      color: rgba(248,245,239,0.45);
+      letter-spacing: 0.1em;
+      margin-bottom: 56px;
+      line-height: 2;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 60px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: rgba(248,245,239,0.25);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+    .footer-links a {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(248,245,239,0.35);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* GOLD LINE DIVIDER */
+    .gold-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 40px;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 0 24px; }
+      .stats, .services-grid, .process-steps, .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-steps::before { display: none; }
+      .services, .process, .pricing, .testimonial, .cta-section { padding: 80px 24px; }
+      footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">FG <span>Services</span></div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="event.preventDefault(); document.getElementById('services').scrollIntoView({behavior:'smooth'})">Services</a></li>
+      <li><a href="#" onclick="event.preventDefault(); document.getElementById('process').scrollIntoView({behavior:'smooth'})">Process</a></li>
+      <li><a href="#" onclick="event.preventDefault(); document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Pricing</a></li>
+      <li><a href="#" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Elite Digital Presence</div>
+      <h1 class="hero-title">
+        Elevate Your<br /><em>Social Empire</em>
+      </h1>
+      <p class="hero-subtitle">Beyond Management. Beyond Growth.</p>
+      <p class="hero-desc">
+        We craft commanding social media presences for brands that refuse to be ordinary.
+        Meta Ads mastery, exponential follower growth, and content that converts —
+        all executed with surgical precision.
+      </p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-primary" onclick="event.preventDefault(); document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Packages</a>
+        <a href="#services" class="btn-outline" onclick="event.preventDefault(); document.getElementById('services').scrollIntoView({behavior:'smooth'})">Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Meta Ads Management</span>
+      <span class="marquee-item">Follower Growth Strategy</span>
+      <span class="marquee-item">Content Creation</span>
+      <span class="marquee-item">Engagement Optimization</span>
+      <span class="marquee-item">Brand Positioning</span>
+      <span class="marquee-item">Analytics & Reporting</span>
+      <span class="marquee-item">Instagram Management</span>
+      <span class="marquee-item">Facebook Marketing</span>
+      <span class="marquee-item">Meta Ads Management</span>
+      <span class="marquee-item">Follower Growth Strategy</span>
+      <span class="marquee-item">Content Creation</span>
+      <span class="marquee-item">Engagement Optimization</span>
+      <span class="marquee-item">Brand Positioning</span>
+      <span class="marquee-item">Analytics & Reporting</span>
+      <span class="marquee-item">Instagram Management</span>
+      <span class="marquee-item">Facebook Marketing</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat-item reveal">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Brands Elevated</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">12M+</div>
+      <div class="stat-label">Followers Generated</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Client Retention</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">4.8×</div>
+      <div class="stat-label">Average ROAS</div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Precision-Crafted<br /><em>Digital Services</em></h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Meta Ads<br />Management</h3>
+        <p class="service-desc">
+          Full-funnel Meta advertising campaigns across Facebook and Instagram. We craft, test, and scale ads that convert browsers into loyal customers — with meticulous targeting and daily optimization.
+        </p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Follower<br />Growth Strategy</h3>
+        <p class="service-desc">
+          Authentic, sustained follower acquisition through strategic content amplification, community engagement, and platform-native growth techniques that build real audiences who buy.
+        </p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Content<br />Creation & Curation</h3>
+        <p class="service-desc">
+          Scroll-stopping visuals, captions, and stories crafted to reflect your brand's unique voice. Every post is a deliberate brand statement — never generic, always intentional.
+        </p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <h3 class="service-name">Likes, Shares<br />& Engagement</h3>
+        <p class="service-desc">
+          We engineer viral moments and consistent engagement loops. Through strategic posting schedules, hashtag mastery, and community management, your content reaches far beyond your followers.
+        </p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <h3 class="service-name">Social Media<br />Full Management</h3>
+        <p class="service-desc">
+          End-to-end management of your social presence across all platforms. From strategy and content calendars to daily posting, responses, and monthly performance reviews — we handle it all.
+        </p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <h3 class="service-name">Analytics &<br />Growth Reports</h3>
+        <p class="service-desc">
+          Transparent, detailed reporting on every metric that matters. Reach, impressions, CTR, ROAS, follower velocity — every decision is backed by data, every result is accountable.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">A Process Built for<br /><em>Excellence</em></h2>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">I</div>
+        <h4 class="step-title">Discovery</h4>
+        <p class="step-desc">We immerse ourselves in your brand, audience, and goals. Understanding your unique position is the foundation of every strategy we build.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">II</div>
+        <h4 class="step-title">Strategy</h4>
+        <p class="step-desc">A bespoke roadmap tailored to your objectives — platform selection, content pillars, ad architecture, and growth milestones defined with precision.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">III</div>
+        <h4 class="step-title">Execution</h4>
+        <p class="step-desc">Flawless implementation with daily oversight. Content creation, ad management, and community building executed by dedicated specialists.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">IV</div>
+        <h4 class="step-title">Scale</h4>
+        <p class="step-desc">Data-driven iteration and aggressive scaling of what works. We continuously refine and amplify to compound your growth over time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <div class="gold-divider"></div>
+    <p class="testimonial-text reveal">
+      "FG Services transformed our social presence from invisible to industry-leading within 90 days. Our Meta ad ROAS tripled and our following grew by 40,000 genuine followers."
+    </p>
+    <div class="testimonial-author reveal">Sarah L. — Founder, Luxe Collective</div>
+    <div class="testimonial-role reveal">E-Commerce & Lifestyle Brand</div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="section-label">Investment</div>
+    <h2 class="section-title">Transparent<br /><em>Packages</em></h2>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="plan-badge">— Starter</div>
+        <div class="plan-name">Essential</div>
+        <div class="plan-price"><sup>$</sup>799</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li>2 Platforms Managed</li>
+          <li>12 Posts Per Month</li>
+          <li>Basic Meta Ads Setup</li>
+          <li>Monthly Report</li>
+          <li>Email Support</li>
+        </ul>
+        <a href="#contact" class="plan-cta outline">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured reveal">
+        <div class="plan-badge">— Most Popular</div>
+        <div class="plan-name">Premier</div>
+        <div class="plan-price"><sup>$</sup>1,999</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li>4 Platforms Managed</li>
+          <li>30 Posts Per Month</li>
+          <li>Full Meta Ads Management</li>
+          <li>Follower Growth Strategy</li>
+          <li>Weekly Reports</li>
+          <li>Priority Support</li>
+          <li>Engagement Management</li>
+        </ul>
+        <a href="#contact" class="plan-cta">Get Started</a>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="plan-badge">— Elite</div>
+        <div class="plan-name">Signature</div>
+        <div class="plan-price"><sup>$</sup>3,999</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li>All Platforms</li>
+          <li>Unlimited Content</li>
+          <li>Advanced Ad Campaigns</li>
+          <li>Influencer Coordination</li>
+          <li>Daily Reports & Calls</li>
+          <li>Dedicated Account Manager</li>
+          <li>Full Brand Strategy</li>
+        </ul>
+        <a href="#contact" class="plan-cta outline">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <h2 class="cta-title reveal">Ready to <em>Dominate</em><br />Your Market?</h2>
+    <p class="cta-sub reveal">Let's build something extraordinary together.<br />Your next chapter starts with a conversation.</p>
+    <div class="hero-actions reveal">
+      <a href="tel:+919309203435" class="btn-primary">📞 +91 93092 03435</a>
+      <a href="https://wa.me/919309203435" target="_blank" class="btn-outline">WhatsApp Us</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">FG Services</div>
+    <div class="footer-copy">© 2026 FG Services. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.style.transform = 'translate(-50%, -50%) scale(1.8)';
+        ring.style.borderColor = 'rgba(201,168,76,0.8)';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.transform = 'translate(-50%, -50%) scale(1)';
+        ring.style.borderColor = 'rgba(201,168,76,0.5)';
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
